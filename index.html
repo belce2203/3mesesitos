@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felices 3 Meses ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 56, 148, 0.36), transparent 42%),
+        radial-gradient(circle at 85% 14%, rgba(255, 190, 226, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(255, 255, 255, 0.16), transparent 52%),
+        linear-gradient(155deg, #190713 0%, #360e28 52%, #1b0917 100%);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Malla neón sutil y resplandor blanco/rosa */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 105, 180, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, #000 32%, transparent 86%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Nieve cayendo */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #ffffff;
+      font-size: 1rem;
+      user-select: none;
+      opacity: 0.9;
+      text-shadow: 0 0 8px rgba(255, 160, 215, 0.9);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Contenedor principal */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    /* ==================== CARTA / SOBRE ==================== */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .envelope-wrapper.hidden {
+      opacity: 0;
+      transform: scale(0.85) translateY(-30px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope-hint {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.1rem;
+      color: #ffffff;
+      text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.7),
+        0 0 24px rgba(255, 64, 158, 0.95);
+      animation: pulse 2s infinite;
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 210px;
+      background: linear-gradient(145deg, #ff85bc, #f25296);
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 0 28px rgba(255, 64, 158, 0.45),
+        0 18px 35px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px);
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 115px solid #ff63a8;
+      transform-origin: top;
+      transition: transform 0.7s ease;
+      z-index: 4;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid #ff8ec0;
+      border-right: 160px solid #f768a8;
+      border-bottom: 110px solid #ffa3cc;
+      border-top: 100px solid transparent;
+      border-radius: 0 0 12px 12px;
+      z-index: 3;
+    }
+
+    .seal {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: #ff1e6e;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 1.4rem;
+      box-shadow: 0 0 18px rgba(255, 51, 133, 0.85);
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .letter-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 170px;
+      background: #fff9fc;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.16);
+      z-index: 2;
+      transition: transform 0.8s ease 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope.open .letter-preview {
+      transform: translateY(-90px);
+    }
+
+    .letter-preview h2 {
+      font-family: 'Dancing Script', cursive;
+      color: #d6336c;
+      font-size: 1.8rem;
+    }
+
+    .letter-preview p {
+      color: #6b4e5a;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* ==================== ESCENA PRINCIPAL ==================== */
+    .scene-wrapper {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 224, 239, 0.09));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 0 0 1px rgba(255, 79, 163, 0.35),
+        0 0 48px rgba(255, 62, 157, 0.28),
+        0 24px 60px rgba(0, 0, 0, 0.45);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .scene-wrapper.visible {
+      display: flex;
+    }
+
+    .scene-wrapper.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 18px;
+      max-width: 640px;
+    }
+
+    .card-header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #ffffff;
+      text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.75),
+        0 0 26px rgba(255, 56, 152, 0.9);
+      margin-bottom: 10px;
+    }
+
+    .card-header p {
+      color: #ffe9f3;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Escenario SVG */
+    .stage {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 130, 195, 0.28), transparent 58%),
+        linear-gradient(180deg, #2a0e22 0%, #491638 62%, #26162d 62%, #170f21 100%);
+      padding: 10px 10px 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      box-shadow:
+        inset 0 0 30px rgba(255, 79, 163, 0.25),
+        0 0 26px rgba(255, 79, 163, 0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .name-glow {
+      fill: #ffffff;
+      filter: drop-shadow(0 0 7px rgba(255, 82, 168, 0.95));
+    }
+
+    /* Animaciones de luces y corazón */
+    .light-a { animation: blink 1.4s infinite alternate; }
+    .light-b { animation: blink 1.4s 0.5s infinite alternate; }
+    .light-c { animation: blink 1.4s 0.9s infinite alternate; }
+
+    @keyframes blink {
+      0% { opacity: 0.35; filter: drop-shadow(0 0 2px currentColor); }
+      100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+    }
+
+    .heart-beat {
+      transform-origin: 215px 295px;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .star-glow {
+      animation: starPulse 1.8s ease-in-out infinite alternate;
+      transform-origin: 575px 60px;
+    }
+
+    @keyframes starPulse {
+      0% { transform: scale(0.95); filter: drop-shadow(0 0 4px #ffd43b); }
+      100% { transform: scale(1.1); filter: drop-shadow(0 0 12px #fcc419); }
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Botones */
+    .btn-replay {
+      background: linear-gradient(135deg, #ff4da0, #ff85c2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow:
+        0 0 18px rgba(255, 77, 160, 0.55),
+        0 8px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-replay:hover {
+      box-shadow:
+        0 0 24px rgba(255, 255, 255, 0.45),
+        0 0 28px rgba(255, 77, 160, 0.85);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 520px) {
+      .envelope {
+        transform: scale(0.88);
+      }
+      .card-header h1 {
+        font-size: 2.1rem;
+      }
+      .card-header p {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snowContainer"></div>
+
+  <div class="container">
+    <!-- 1. SOBRE / CARTA -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope-hint">Toca la carta para abrirla 💌</div>
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+        <div class="letter-preview">
+          <h2>Para ti ❤️</h2>
+          <p>Tengo una sorpresa por nuestros 3 meses...</p>
+        </div>
+        <div class="pocket"></div>
+        <div class="seal">❤</div>
+      </div>
+    </div>
+
+    <!-- 2. ESCENA DESPUÉS DE ABRIR LA CARTA -->
+    <div class="scene-wrapper" id="sceneWrapper">
+      <div class="card-header">
+        <h1>¡Felices 3 Meses, mi amor! ❤️</h1>
+        <p>
+          Gracias por estos 3 meses tan bonitos juntos, por cada risa, y por hacer de esta Navidad algo todavía más especial. Te amo muchísimo mi pequeñita hermosa, no te imaginas cuanto te amo, se que te dije que en unos mese te dare una sorpresa grande, pero también no desaprovechare y hoy recibiras algo mi princesita solo espera.. Mientras te hice esto para ti cn musho amor mi pequeñita, feliz 3 meses y aniversario corazon te amo como nunca. Feliz navidad y adoro que estas fechas estemos compartiendo juntos, eres mi adoracion y siempre lo seras ❤
+        </p>
+      </div>
+
+      <div class="stage">
+        <svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sombra en el piso -->
+          <ellipse cx="215" cy="395" rx="115" ry="18" fill="rgba(255, 110, 180, 0.2)" />
+          <ellipse cx="575" cy="398" rx="145" ry="20" fill="rgba(255, 255, 255, 0.14)" />
+          <ellipse cx="420" cy="402" rx="85" ry="14" fill="rgba(255, 110, 180, 0.18)" />
+
+          <!-- ==================== OSITO GRANDE SENTADO CON CORAZÓN ==================== -->
+          <g id="teddy-bear">
+            <!-- Orejas -->
+            <circle cx="155" cy="148" r="30" fill="#a6754f" />
+            <circle cx="155" cy="148" r="16" fill="#d9b394" />
+            <circle cx="275" cy="148" r="30" fill="#a6754f" />
+            <circle cx="275" cy="148" r="16" fill="#d9b394" />
+
+            <!-- Cuerpo -->
+            <ellipse cx="215" cy="305" rx="92" ry="88" fill="#b5835a" />
+            <ellipse cx="215" cy="312" rx="60" ry="62" fill="#e2c2a7" />
+
+            <!-- Patitas sentadas -->
+            <ellipse cx="145" cy="378" rx="44" ry="26" fill="#a6754f" />
+            <ellipse cx="145" cy="378" rx="22" ry="13" fill="#e2c2a7" />
+            <ellipse cx="285" cy="378" rx="44" ry="26" fill="#a6754f" />
+            <ellipse cx="285" cy="378" rx="22" ry="13" fill="#e2c2a7" />
+
+            <!-- Cabeza -->
+            <ellipse cx="215" cy="195" rx="76" ry="66" fill="#b5835a" />
+            <!-- Hocico -->
+            <ellipse cx="215" cy="216" rx="34" ry="24" fill="#e2c2a7" />
+            <!-- Nariz -->
+            <ellipse cx="215" cy="206" rx="11" ry="8" fill="#3d271c" />
+            <!-- Boca -->
+            <path d="M 215 214 L 215 224 M 204 222 Q 210 230 215 224 Q 220 230 226 222" stroke="#3d271c" stroke-width="3" fill="none" stroke-linecap="round" />
+            <!-- Ojitos -->
+            <circle cx="187" cy="184" r="7" fill="#2b1b12" />
+            <circle cx="185" cy="181" r="2.2" fill="#ffffff" />
+            <circle cx="243" cy="184" r="7" fill="#2b1b12" />
+            <circle cx="241" cy="181" r="2.2" fill="#ffffff" />
+            <!-- Mejillas -->
+            <ellipse cx="166" cy="206" rx="12" ry="7" fill="#f48ca7" opacity="0.55" />
+            <ellipse cx="264" cy="206" rx="12" ry="7" fill="#f48ca7" opacity="0.55" />
+
+            <!-- Corazón grande que abraza -->
+            <g class="heart-beat">
+              <path d="M 215 342 C 215 342 152 302 152 268 C 152 246 172 232 192 238 C 204 242 215 256 215 256 C 215 256 226 242 238 238 C 258 232 278 246 278 268 C 278 302 215 342 215 342 Z"
+                    fill="#ff4d6d" stroke="#ffd6e7" stroke-width="3" />
+              <ellipse cx="182" cy="260" rx="10" ry="5" transform="rotate(-30 182 260)" fill="rgba(255,255,255,0.55)" />
+            </g>
+
+            <!-- Brazos abrazando el corazón -->
+            <path d="M 135 268 Q 148 312 186 306" stroke="#a6754f" stroke-width="34" stroke-linecap="round" fill="none" />
+            <path d="M 295 268 Q 282 312 244 306" stroke="#a6754f" stroke-width="34" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- ==================== PINO DE NAVIDAD A LA DERECHA ==================== -->
+          <g id="christmas-tree">
+            <!-- Tronco -->
+            <rect x="556" y="340" width="38" height="58" rx="6" fill="#6f4518" />
+
+            <!-- Niveles del pino -->
+            <polygon points="575,180 465,350 685,350" fill="#1b5e3a" />
+            <polygon points="575,135 488,280 662,280" fill="#217346" />
+            <polygon points="575,88 510,210 640,210" fill="#298a54" />
+            <polygon points="575,58 532,145 618,145" fill="#32a062" />
+
+            <!-- Estrella -->
+            <g class="star-glow">
+              <polygon points="575,30 583,52 606,52 587,66 594,88 575,74 556,88 563,66 544,52 567,52"
+                       fill="#ffd43b" stroke="#ffffff" stroke-width="1.8" />
+            </g>
+
+            <!-- Guirnaldas -->
+            <path d="M 538 140 Q 575 162 612 140" stroke="#ffd43b" stroke-width="3" fill="none" opacity="0.7" />
+            <path d="M 512 206 Q 575 236 638 206" stroke="#ffd43b" stroke-width="3" fill="none" opacity="0.7" />
+            <path d="M 488 278 Q 575 316 662 278" stroke="#ffd43b" stroke-width="3" fill="none" opacity="0.7" />
+
+            <!-- Luces navideñas parpadeantes -->
+            <circle class="light-a" cx="560" cy="118" r="6" fill="#ff595e" color="#ff595e" />
+            <circle class="light-b" cx="592" cy="128" r="6" fill="#ffca3a" color="#ffca3a" />
+            <circle class="light-c" cx="545" cy="176" r="6.5" fill="#8ac926" color="#8ac926" />
+            <circle class="light-a" cx="578" cy="186" r="6.5" fill="#1982c4" color="#1982c4" />
+            <circle class="light-b" cx="610" cy="178" r="6.5" fill="#ff595e" color="#ff595e" />
+            <circle class="light-c" cx="520" cy="248" r="7" fill="#ffca3a" color="#ffca3a" />
+            <circle class="light-a" cx="560" cy="258" r="7" fill="#ff70a6" color="#ff70a6" />
+            <circle class="light-b" cx="598" cy="252" r="7" fill="#4cc9f0" color="#4cc9f0" />
+            <circle class="light-c" cx="634" cy="246" r="7" fill="#ffca3a" color="#ffca3a" />
+            <circle class="light-a" cx="496" cy="322" r="7.5" fill="#ff595e" color="#ff595e" />
+            <circle class="light-b" cx="538" cy="330" r="7.5" fill="#8ac926" color="#8ac926" />
+            <circle class="light-c" cx="578" cy="324" r="7.5" fill="#ffca3a" color="#ffca3a" />
+            <circle class="light-a" cx="618" cy="330" r="7.5" fill="#ff70a6" color="#ff70a6" />
+            <circle class="light-b" cx="654" cy="322" r="7.5" fill="#1982c4" color="#1982c4" />
+          </g>
+
+          <!-- ==================== REGALOS ABAJO DEL PINO ==================== -->
+          <g id="gifts">
+            <!-- Regalo 1 (Izquierda del pino, rosa) -->
+            <rect x="492" y="362" width="46" height="36" rx="5" fill="#f06595" />
+            <rect x="511" y="362" width="8" height="36" fill="#fff0f6" />
+            <rect x="492" y="376" width="46" height="8" fill="#fff0f6" />
+            <circle cx="511" cy="358" r="5" fill="#fff0f6" />
+            <circle cx="519" cy="358" r="5" fill="#fff0f6" />
+
+            <!-- Regalo 2 (Derecha del pino, dorado) -->
+            <rect x="615" y="356" width="54" height="42" rx="5" fill="#fcc419" />
+            <rect x="638" y="356" width="8" height="42" fill="#e03131" />
+            <rect x="615" y="373" width="54" height="8" fill="#e03131" />
+            <circle cx="638" cy="352" r="5.5" fill="#e03131" />
+            <circle cx="646" cy="352" r="5.5" fill="#e03131" />
+
+            <!-- Regalo 3 (Pequeño al frente, azul) -->
+            <rect x="556" y="374" width="38" height="28" rx="4" fill="#4dabf7" />
+            <rect x="571" y="374" width="8" height="28" fill="#ffd43b" />
+            <rect x="556" y="384" width="38" height="7" fill="#ffd43b" />
+
+            <!-- Regalo 4 (Al lado del osito, rojo) -->
+            <rect x="86" y="366" width="42" height="32" rx="5" fill="#ff595e" />
+            <rect x="103" y="366" width="8" height="32" fill="#ffd43b" />
+            <rect x="86" y="378" width="42" height="7" fill="#ffd43b" />
+
+            <!-- Regalo 5 (Derecha extrema, lila) -->
+            <rect x="676" y="370" width="38" height="30" rx="5" fill="#b197fc" />
+            <rect x="691" y="370" width="8" height="30" fill="#ffffff" />
+            <rect x="676" y="381" width="38" height="7" fill="#ffffff" />
+          </g>
+
+          <!-- ==================== DOS MUÑEQUITOS ABRAZADOS (HOMBRE Y MUJER) ==================== -->
+          <g id="couple" transform="translate(360, 265)">
+            <!-- Nombres -->
+            <text x="39" y="-32" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="14" font-weight="700" class="name-glow">belce</text>
+            <text x="84" y="-32" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="14" font-weight="700" class="name-glow">bri</text>
+
+            <!-- Muñequito (Hombre - belce) -->
+            <g id="boy">
+              <!-- Piernas -->
+              <rect x="22" y="108" width="14" height="26" rx="6" fill="#343a40" />
+              <rect x="42" y="108" width="14" height="26" rx="6" fill="#343a40" />
+              <!-- Brazo izquierdo sosteniendo el ramo -->
+              <path d="M 22 72 Q 6 80 4 72" stroke="#4c6ef5" stroke-width="11" stroke-linecap="round" fill="none" />
+              <!-- Cuerpo / Suéter -->
+              <rect x="16" y="54" width="46" height="58" rx="18" fill="#4c6ef5" />
+              <!-- Bufanda -->
+              <rect x="22" y="50" width="34" height="10" rx="5" fill="#ff595e" />
+              <!-- Cabeza -->
+              <circle cx="39" cy="30" r="24" fill="#f5cba7" />
+              <!-- Cabello hombre (completo arriba) -->
+              <path d="M 15 28 C 13 -2, 65 -2, 63 28 C 60 19, 52 16, 44 19 C 36 14, 24 16, 15 28 Z" fill="#2b211b" />
+              <!-- Ojos y sonrisa -->
+              <circle cx="32" cy="31" r="2.6" fill="#2b1b12" />
+              <circle cx="46" cy="31" r="2.6" fill="#2b1b12" />
+              <path d="M 34 40 Q 39 45 44 40" stroke="#7f4f24" stroke-width="2" fill="none" stroke-linecap="round" />
+
+              <!-- Ramo de flores en la mano de belce -->
+              <g id="bouquet" transform="translate(-8, 48) rotate(-18)">
+                <!-- Tallos / hojas -->
+                <path d="M 8 24 L 0 6 M 8 24 L 8 4 M 8 24 L 16 6" stroke="#2f9e44" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="1" cy="14" rx="5" ry="2.5" transform="rotate(-35 1 14)" fill="#40c057" />
+                <ellipse cx="15" cy="14" rx="5" ry="2.5" transform="rotate(35 15 14)" fill="#40c057" />
+                <!-- Envoltura de papel craft/rosa -->
+                <polygon points="8,36 -5,14 21,14" fill="#f8d7da" stroke="#e5989b" stroke-width="1" />
+                <!-- Moñito rojo -->
+                <rect x="3" y="25" width="10" height="3.5" rx="1.5" fill="#e03131" />
+                <circle cx="8" cy="26.7" r="2.5" fill="#ff4d6d" />
+                <!-- Flores -->
+                <circle cx="-1" cy="6" r="5" fill="#ff4d6d" />
+                <circle cx="-1" cy="6" r="1.8" fill="#ffd43b" />
+                <circle cx="8" cy="2" r="5.5" fill="#ff8fab" />
+                <circle cx="8" cy="2" r="2" fill="#ffd43b" />
+                <circle cx="17" cy="6" r="5" fill="#ff595e" />
+                <circle cx="17" cy="6" r="1.8" fill="#ffd43b" />
+                <circle cx="4" cy="10" r="4.5" fill="#ffd43b" />
+                <circle cx="4" cy="10" r="1.5" fill="#ffffff" />
+                <circle cx="12" cy="10" r="4.5" fill="#b197fc" />
+                <circle cx="12" cy="10" r="1.5" fill="#ffffff" />
+              </g>
+            </g>
+
+            <!-- Muñequita (Mujer - bri) -->
+            <g id="girl" transform="translate(46, 4)">
+              <!-- Cabello largo atrás -->
+              <ellipse cx="38" cy="40" rx="26" ry="30" fill="#4a2c2a" />
+              <!-- Piernas -->
+              <rect x="22" y="106" width="13" height="24" rx="6" fill="#495057" />
+              <rect x="41" y="106" width="13" height="24" rx="6" fill="#495057" />
+              <!-- Vestido / Abrigo rosa -->
+              <path d="M 20 56 Q 38 46 56 56 L 64 108 L 12 108 Z" fill="#f06595" />
+              <!-- Cabeza -->
+              <circle cx="38" cy="28" r="23" fill="#fadbd8" />
+              <!-- Fleco / Cabello (completo arriba) -->
+              <path d="M 14 27 C 13 -2, 63 -2, 62 27 C 55 15, 42 13, 30 17 C 23 15, 18 19, 14 27 Z" fill="#4a2c2a" />
+              <!-- Moñito -->
+              <circle cx="54" cy="12" r="5" fill="#ff4d6d" />
+              <!-- Ojos y sonrisa -->
+              <circle cx="31" cy="29" r="2.5" fill="#2b1b12" />
+              <circle cx="45" cy="29" r="2.5" fill="#2b1b12" />
+              <ellipse cx="24" cy="34" rx="4" ry="2.2" fill="#ff8fab" opacity="0.7" />
+              <ellipse cx="52" cy="34" rx="4" ry="2.2" fill="#ff8fab" opacity="0.7" />
+              <path d="M 33 38 Q 38 43 43 38" stroke="#c94c76" stroke-width="2" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- Brazos abrazándose -->
+            <path d="M 52 74 Q 70 80 80 76" stroke="#4c6ef5" stroke-width="11" stroke-linecap="round" fill="none" />
+            <path d="M 72 78 Q 56 84 44 78" stroke="#f06595" stroke-width="11" stroke-linecap="round" fill="none" />
+
+            <!-- Corazoncito flotando arriba de la pareja -->
+            <path d="M 62 -2 C 62 -2 49 -11 49 -19 C 49 -24 54 -27 58 -25 C 60 -24 62 -21 62 -21 C 62 -21 64 -24 66 -25 C 70 -27 75 -24 75 -19 C 75 -11 62 -2 62 -2 Z"
+                  fill="#ff4d6d" stroke="#ffffff" stroke-width="1.2" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <button class="btn-replay" onclick="closeLetter()">Volver a cerrar la carta 💌</button>
+        <button id="musicBtn" class="btn-replay" onclick="toggleMusic()">🔊 Pausar música</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="./musica.mp3" loop preload="auto"></audio>
+
+  <script>
+    // Crear nieve cayendo
+    const snowContainer = document.getElementById('snowContainer');
+    for (let i = 0; i < 38; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+      flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      flake.style.animationDelay = (Math.random() * 5) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    function updateMusicButton() {
+      if (!bgMusic || !musicBtn) return;
+      musicBtn.textContent = bgMusic.paused ? '🔇 Reproducir música' : '🔊 Pausar música';
+    }
+
+    function openLetter() {
+      const envelope = document.getElementById('envelope');
+      const envelopeWrapper = document.getElementById('envelopeWrapper');
+      const sceneWrapper = document.getElementById('sceneWrapper');
+
+      envelope.classList.add('open');
+
+      if (bgMusic) {
+        bgMusic.volume = 0.45;
+        bgMusic.play().then(updateMusicButton).catch(() => updateMusicButton());
+      }
+
+      setTimeout(() => {
+        envelopeWrapper.classList.add('hidden');
+        sceneWrapper.classList.add('visible');
+        setTimeout(() => {
+          sceneWrapper.classList.add('active');
+        }, 50);
+      }, 950);
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicButton).catch(() => updateMusicButton());
+      } else {
+        bgMusic.pause();
+        updateMusicButton();
+      }
+    }
+
+    function closeLetter() {
+      const envelope = document.getElementById('envelope');
+      const envelopeWrapper = document.getElementById('envelopeWrapper');
+      const sceneWrapper = document.getElementById('sceneWrapper');
+
+      sceneWrapper.classList.remove('active');
+      setTimeout(() => {
+        sceneWrapper.classList.remove('visible');
+        envelopeWrapper.classList.remove('hidden');
+        envelope.classList.remove('open');
+      }, 500);
+    }
+  </script>
+</body>
+</html>
